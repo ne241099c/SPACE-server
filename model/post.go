@@ -1,0 +1,41 @@
+package model
+
+import "time"
+
+type Post struct {
+	ID        int64
+	Content   string
+	CreatedAt time.Time
+	UpdatedAt time.Time
+	UserID    int64
+	ParentID  *int64
+}
+
+type CreatePostParam struct {
+	Content   string
+	CreatedAt time.Time
+	UpdatedAt time.Time
+	UserID    int64
+	ParentID  *int64
+}
+
+type UpdatePostParam struct {
+	Content *string
+}
+
+func CreatePost(param CreatePostParam) *Post {
+	return &Post{
+		UserID:    param.UserID,
+		Content:   param.Content,
+		ParentID:  param.ParentID,
+		CreatedAt: param.CreatedAt,
+		UpdatedAt: param.UpdatedAt,
+	}
+}
+
+func (p *Post) UpdatePost(param UpdatePostParam) {
+	if param.Content != nil {
+		p.Content = *param.Content
+	}
+	p.UpdatedAt = time.Now()
+}

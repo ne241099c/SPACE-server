@@ -1,0 +1,75 @@
+# ====================
+# Go
+# ====================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+*.coverprofile
+profile.cov
+# vendor/
+go.work
+go.work.sum
+
+# ====================
+# Build output
+# ====================
+/bin/
+/dist/
+/build/
+/server
+tmp/
+
+# ====================
+# Environment & Secrets
+# ====================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# ====================
+# Docker
+# ====================
+docker-compose.override.yml
+
+# ====================
+# Database
+# ====================
+*.sql.bak
+infra/mysql/data/
+infra/redis/data/
+
+# ====================
+# IDE & Editor
+# ====================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ====================
+# Logs
+# ====================
+*.log
+logs/
+
+# ====================
+# OS
+# ====================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
